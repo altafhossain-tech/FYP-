@@ -3,8 +3,11 @@ URL configuration for SecureCrop project.
 """
 from django.contrib import admin
 from django.urls import path, include
+from . import views
 
 urlpatterns = [
+    path('', views.api_root, name='api-root'),
+    path('health/', views.health_check, name='health-check'),
     path('admin/', admin.site.urls),
     path('api/auth/', include('accounts.urls')),
     path('api/soil-inputs/', include('soil.urls')),
